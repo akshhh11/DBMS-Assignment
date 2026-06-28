@@ -1,0 +1,56 @@
+Assignment 3
+
+1. EMPLOYEE Table Normalization
+
+EMPNO → DNAME, LOC
+This means the table is not in Third Normal Form (3NF).
+To convert into 3NF:
+Create two tables:
+
+EMPLOYEE
+EMPNO (PK)
+ENAME
+SAL
+DEPTNO (FK)
+
+DEPARTMENT
+DEPTNO (PK)
+DNAME
+LOC
+
+This removes the transitive dependency and eliminates redundancy.
+
+2. STUDENT Table Normalization
+
+Since NAME and AGE depend only on ROLLNO (part of the composite key), the table has partial dependency.
+Therefore, it is not in 2NF.
+To convert into 2NF:
+Create two tables:
+
+STUDENT
+ROLLNO (PK)
+NAME
+AGE
+
+RESULT
+ROLLNO (FK)
+EXAM
+MARKS
+GRADE
+
+This removes the partial dependency.
+
+3. EMPLOYEE–PROJECT Table
+
+Split the table into:
+
+EMPLOYEE_PROJECT
+EMPNO
+PROJECT_NO
+NO_OF_DAYS
+
+PROJECT
+PROJECT_NO (PK)
+CUSTOMERNAME
+
+This removes the partial dependency and brings the table into Second Normal Form (2NF).

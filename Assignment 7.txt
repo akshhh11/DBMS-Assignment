@@ -1,0 +1,106 @@
+Assignment 7
+
+1. Display the current date.
+SELECT SYSDATE AS "Date"
+FROM DUAL;
+
+2. Display EMPNO, ENAME, SAL and salary increased by 15.5%.
+SELECT EMPNO,
+       ENAME,
+       SAL,
+       ROUND(SAL * 1.155) AS "New Salary"
+FROM EMP;
+
+3. Display the increase in salary.
+SELECT EMPNO,
+       ENAME,
+       SAL,
+       ROUND(SAL * 1.155) AS "New Salary",
+       ROUND(SAL * 1.155) - SAL AS "Increase"
+FROM EMP;
+
+4. Display employee names with proper case and their length.
+SELECT INITCAP(LOWER(ENAME)) AS "Employee Name",
+       LENGTH(ENAME) AS "Length"
+FROM EMP
+WHERE ENAME LIKE 'J%'
+   OR ENAME LIKE 'A%'
+   OR ENAME LIKE 'M%'
+ORDER BY ENAME;
+
+5. Prompt the user for the first letter.
+SELECT INITCAP(LOWER(ENAME)) AS "Employee Name",
+       LENGTH(ENAME) AS "Length"
+FROM EMP
+WHERE ENAME LIKE UPPER('&LETTER') || '%'
+ORDER BY ENAME;
+
+6. Display months worked.
+SELECT ENAME,
+       CEIL(MONTHS_BETWEEN(SYSDATE, HIREDATE)) AS MONTHS_WORKED
+FROM EMP
+ORDER BY MONTHS_WORKED;
+
+7. Display dream salary (3 times current salary).
+SELECT ENAME || ' earns ' || SAL ||
+       ' monthly but wants ' || (SAL * 3)
+       AS "Dream Salaries"
+FROM EMP;
+
+8. Display salary left-padded with '$'.
+SELECT ENAME,
+       LPAD(SAL, 15, '$') AS SALARY
+FROM EMP;
+
+9. Display review date (first Monday after six months).
+SELECT ENAME,
+       HIREDATE,
+       TO_CHAR(
+           NEXT_DAY(ADD_MONTHS(HIREDATE, 6), 'MONDAY'),
+           'Day, "the" DDSP "of" Month, YYYY'
+       ) AS REVIEW
+FROM EMP;
+
+10. Display the day employees joined.
+SELECT ENAME,
+       HIREDATE,
+       TO_CHAR(HIREDATE, 'DAY') AS DAY
+FROM EMP
+ORDER BY TO_CHAR(HIREDATE, 'D');
+
+11. Display commission or "No Commission".
+SELECT ENAME,
+       NVL(TO_CHAR(COMM), 'No Commission') AS COMM
+FROM EMP;
+
+12. Display first eight characters and salary represented by asterisks.
+SELECT SUBSTR(ENAME, 1, 8) ||
+       ' ' ||
+       RPAD('*', TRUNC(SAL / 1000), '*')
+       AS EMPLOYEES_AND_THEIR_SALARIES
+FROM EMP
+ORDER BY SAL DESC;
+
+13. Using DECODE.
+SELECT ENAME,
+       JOB,
+       DECODE(JOB,
+              'PRESIDENT', 'A',
+              'MANAGER', 'B',
+              'SALESMAN', 'C',
+              'CLERK', 'D',
+              'Not Assigned') AS GRADE
+FROM EMP;
+
+14. Using CASE.
+SELECT ENAME,
+       JOB,
+       CASE
+           WHEN JOB = 'PRESIDENT' THEN 'A'
+           WHEN JOB = 'MANAGER' THEN 'B'
+           WHEN JOB = 'SALESMAN' THEN 'C'
+           WHEN JOB = 'CLERK' THEN 'D'
+           ELSE 'Not Assigned'
+       END AS GRADE
+FROM EMP;
+

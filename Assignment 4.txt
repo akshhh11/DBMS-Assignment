@@ -1,0 +1,14 @@
+Assignment 4 
+
+1. The structure of the DEPT table and its contents.
+DESC DEPT;
+SELECT * FROM DEPT;
+
+2. Determine the structure of the EMP table and its contents.
+DESC EMP;
+SELECT * FROM EMP;
+
+3. Display the ENAME and DEPTNO from the EMP table whose EMPNO is 7788.
+SELECT ENAME, DEPTNO
+FROM EMP
+WHERE EMPNO = 7788;

@@ -1,0 +1,89 @@
+Assignment 6
+
+1. Display ENAME, SAL, COMM of employees who earn commission and sort by Salary and Commission (descending).
+SELECT ENAME, SAL, COMM
+FROM EMP
+WHERE COMM IS NOT NULL
+ORDER BY 2 DESC, 3 DESC;
+
+2. Display all unique job codes.
+SELECT DISTINCT JOB
+FROM EMP;
+
+3. Display employee details with column aliases.
+SELECT EMPNO AS "Emp #",
+       ENAME AS "Employee",
+       JOB AS "Job",
+       HIREDATE AS "Hire Date"
+FROM EMP;
+
+4. Display employee name concatenated with job ID.
+SELECT ENAME || ', ' || JOB AS "Employee and Title"
+FROM EMP;
+
+5. Display ENAME, JOB, HIREDATE and MGR separated by commas.
+SELECT ENAME || ',' || JOB || ',' || HIREDATE || ',' || MGR AS THE_OUTPUT
+FROM EMP;
+
+6. Display ENAME, JOB and HIREDATE of SCOTT or TURNER ordered by hire date.
+SELECT ENAME, JOB, HIREDATE
+FROM EMP
+WHERE ENAME IN ('SCOTT', 'TURNER')
+ORDER BY HIREDATE ASC;
+
+7. Display ENAME and DEPTNO of employees in departments 20 or 30 ordered alphabetically.
+SELECT ENAME, DEPTNO
+FROM EMP
+WHERE DEPTNO IN (20, 30)
+ORDER BY ENAME;
+
+8. Display employee name and salary of employees earning between 2000 and 3000 in departments 20 or 30.
+SELECT ENAME AS "Employee",
+       SAL AS "Monthly Salary"
+FROM EMP
+WHERE SAL BETWEEN 2000 AND 3000
+AND DEPTNO IN (20, 30);
+
+9. Display employee names and hire dates of employees hired in 1981.
+SELECT ENAME, HIREDATE
+FROM EMP
+WHERE TO_CHAR(HIREDATE, 'YYYY') = '1981';
+
+10. Display ENAME and SAL of employees earning more than a user-specified salary.
+SELECT ENAME, SAL
+FROM EMP
+WHERE SAL > &SALARY;
+
+11. Display employees who do not have a manager.
+SELECT ENAME, JOB
+FROM EMP
+WHERE MGR IS NULL;
+
+12. Prompt for Manager ID and allow sorting on a selected column.
+SELECT EMPNO, ENAME, SAL, DEPTNO
+FROM EMP
+WHERE MGR = &MANAGER_ID
+ORDER BY &COLUMN_NAME;
+
+13. Prompt for Manager ID and display employees under that manager, sorted by a selected column.
+SELECT EMPNO, ENAME, SAL, DEPTNO
+FROM EMP
+WHERE MGR = &MGR
+ORDER BY &COLUMN_NAME;
+
+14. Display employees whose third letter is A.
+SELECT ENAME
+FROM EMP
+WHERE ENAME LIKE '__A%';
+
+15. Display employees whose names contain both A and S.
+SELECT ENAME
+FROM EMP
+WHERE ENAME LIKE '%A%'
+AND ENAME LIKE '%S%';
+
+16. Display ENAME, JOB and SAL of CLERKs whose salary is 800, 950 or 1300.
+SELECT ENAME, JOB, SAL
+FROM EMP
+WHERE JOB = 'CLERK'
+AND SAL IN (800, 950, 1300);

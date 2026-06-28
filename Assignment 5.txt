@@ -1,0 +1,90 @@
+Assignment 5
+
+1. Employees earning commission, sorted by Salary and Commission (Descending)
+SELECT ENAME, SAL, COMM
+FROM EMP
+WHERE COMM IS NOT NULL
+ORDER BY 2 DESC, 3 DESC;
+
+2. Display all unique job codes
+SELECT DISTINCT JOB
+FROM EMP;
+
+3. Display employee details with column aliases
+SELECT EMPNO AS "Emp #",
+       ENAME AS "Employee",
+       JOB AS "Job",
+       HIREDATE AS "Hire Date"
+FROM EMP;
+
+4. Display employee name concatenated with job
+SELECT ENAME || ', ' || JOB AS "Employee and Title"
+FROM EMP;
+
+5. Display all data separated by commas
+SELECT ENAME || ',' || JOB || ',' || HIREDATE || ',' || MGR
+AS THE_OUTPUT
+FROM EMP;
+
+6. Display employees SCOTT or TURNER ordered by Hire Date
+SELECT ENAME, JOB, HIREDATE
+FROM EMP
+WHERE ENAME IN ('SCOTT', 'TURNER')
+ORDER BY HIREDATE;
+
+7. Employees in departments 20 or 30 ordered alphabetically
+SELECT ENAME, DEPTNO
+FROM EMP
+WHERE DEPTNO IN (20,30)
+ORDER BY ENAME;
+
+8. Employees with salary between 2000 and 3000 in departments 20 or 30
+SELECT ENAME AS "Employee",
+       SAL AS "Monthly Salary"
+FROM EMP
+WHERE SAL BETWEEN 2000 AND 3000
+AND DEPTNO IN (20,30);
+
+9. Employees hired in 1981
+SELECT ENAME, HIREDATE
+FROM EMP
+WHERE TO_CHAR(HIREDATE,'YYYY') = '1981';
+
+10. Prompt user for salary
+SELECT ENAME, SAL
+FROM EMP
+WHERE SAL > &SALARY;
+
+11. Employees who do not have a manager
+SELECT ENAME, JOB
+FROM EMP
+WHERE MGR IS NULL;
+
+12. Prompt for Manager ID and sort by selected column
+SELECT EMPNO, ENAME, SAL, DEPTNO
+FROM EMP
+WHERE MGR = &MANAGER_ID
+ORDER BY &COLUMN_NAME;
+
+13. Prompt for Manager ID
+SELECT EMPNO, ENAME, SAL, DEPTNO
+FROM EMP
+WHERE MGR = &MGR
+ORDER BY &COLUMN_NAME;
+
+14. Employees whose third letter is A
+SELECT ENAME
+FROM EMP
+WHERE ENAME LIKE '__A%';
+
+15. Employees whose name contains both A and S
+SELECT ENAME
+FROM EMP
+WHERE ENAME LIKE '%A%'
+AND ENAME LIKE '%S%';
+
+16. CLERKs with salary 800, 950 or 1300
+SELECT ENAME, JOB, SAL
+FROM EMP
+WHERE JOB = 'CLERK'
+AND SAL IN (800, 950, 1300);
